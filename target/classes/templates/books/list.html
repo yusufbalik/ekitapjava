@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitaplar - E-Kitap</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<!-- Modern Header -->
+<!-- Modern Header -->
+<nav class="modern-navbar">
+    <div class="container">
+        <div class="navbar-content">
+
+            <!-- Logo -->
+            <a class="brand-logo" th:href="@{/books}">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">KitapDünyası</span>
+            </a>
+
+            <!-- Menü (Collapse yok, direkt görünüyor) -->
+            <div class="navbar-menu">
+                
+                <!-- Sol Menü -->
+                <ul class="nav-links">
+                    <li><a class="nav-link-item active" th:href="@{/books}">Kitaplar</a></li>
+
+                    <li sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link-item" th:href="@{/admin/books}">Admin Paneli</a>
+                    </li>
+
+                    <li sec:authorize="isAuthenticated()">
+                        <a class="nav-link-item" th:href="@{/orders/my}">Siparişlerim</a>
+                    </li>
+                </ul>
+
+                <!-- Sağ Menü -->
+                <div class="nav-actions">
+
+                    <!-- Arama Kutusu -->
+                    <div class="search-box">
+                        <input type="text" placeholder="Kitap ara..." id="searchInput">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <!-- Kullanıcı Login Olduysa -->
+                    <div sec:authorize="isAuthenticated()" class="user-menu-wrapper">
+                        <button class="user-menu-trigger" id="userMenuBtn">
+                            <span class="user-avatar">👤</span>
+                            <span class="user-name" sec:authentication="name">Kullanıcı</span>
+                            <span class="dropdown-arrow">▼</span>
+                        </button>
+
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="user-dropdown-header">
+                                <div class="user-avatar-large">👤</div>
+                                <div class="user-info">
+                                    <div class="user-name-large" sec:authentication="name"></div>
+                                    <div class="user-email" sec:authentication="principal.username"></div>
+                                </div>
+                            </div>
+
+                            <div class="user-dropdown-body">
+
+                                <a class="dropdown-item" th:href="@{/orders/my}">
+                                    <span class="dropdown-icon">📦</span> Siparişlerim
+                                </a>
+
+                                <a class="dropdown-item" sec:authorize="hasRole('ADMIN')" 
+                                   th:href="@{/admin/books}">
+                                    <span class="dropdown-icon">⚙️</span> Admin Paneli
+                                </a>
+
+                                <div class="dropdown-divider"></div>
+
+                                <form th:action="@{/logout}" method="post" class="logout-form">
+                                    <button class="dropdown-item logout-item" type="submit">
+                                        <span class="dropdown-icon">🚪</span> Çıkış Yap
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login Olmamışsa -->
+                    <div sec:authorize="!isAuthenticated()" class="auth-section">
+                        <a class="btn-login" th:href="@{/auth/login}">
+                            <span class="login-icon">🔐</span> Giriş Yap
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Dijital Okuma Deneyimini Keşfedin</h1>
+            <p class="hero-subtitle">Binlerce e-kitap arasından seçim yapın ve okumaya hemen başlayın</p>
+        </div>
+    </div>
+    <div class="hero-background"></div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" th:text="${#lists.size(books)} + '+'">0+</div>
+                <div class="stat-label">E-Kitap</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-label">Mutlu Okuyucu</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">Yazar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Erişim</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Books Section -->
+<section class="books-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Öne Çıkan E-Kitaplar</h2>
+            <p class="section-subtitle">Satın almak istediğiniz kitabı seçin</p>
+        </div>
+        
+        <div class="books-grid" id="booksGrid">
+            <div class="book-card" th:each="book : ${books}" 
+                 th:attr="data-title=${book.title}, data-author=${book.author}">
+                <div class="book-cover-wrapper">
+                    <img th:if="${book.coverImageUrl}" 
+                         class="book-cover-img"
+                         th:src="${book.coverImageUrl}" 
+                         th:alt="${book.title}">
+                    <div th:unless="${book.coverImageUrl}" class="book-cover-default">
+                        <span class="book-icon">📕</span>
+                    </div>
+                    <div class="book-overlay">
+                        <a class="btn-quick-view" 
+                           th:href="@{'/books/' + ${book.id}}">
+                            Hızlı Görüntüle
+                        </a>
+                    </div>
+                </div>
+                <div class="book-info">
+                    <h5 class="book-title" th:text="${book.title}">Kitap Adı</h5>
+                    <p class="book-author" th:text="${book.author}">Yazar</p>
+                    <div class="book-footer">
+                        <span class="book-price" 
+                              th:text="${#numbers.formatDecimal(book.price,1,2)} + ' ₺'">
+                            0.00 ₺
+                        </span>
+                        <a class="btn-add-cart" 
+                           th:href="@{'/books/' + ${book.id}}">
+                            🛒 Sepete Ekle
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div th:if="${#lists.isEmpty(books)}" class="col-12">
+                <div class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <h3>Henüz Kitap Yok</h3>
+                    <p>Şu anda görüntülenecek kitap bulunmamaktadır.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">Bültene Abone Ol</h2>
+            <p class="newsletter-text">Yeni çıkan kitaplar ve özel indirimlerden ilk sen haberdar ol!</p>
+            <form class="newsletter-form" onsubmit="return handleNewsletterSubmit(event)">
+                <input type="email" class="newsletter-input" placeholder="E-posta adresinizi girin" required>
+                <button type="submit" class="newsletter-btn">Abone Ol</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="modern-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">KitapDünyası</span>
+                </div>
+                <p class="footer-description">Türkiye'nin en büyük e-kitap platformu</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" th:href="@{/about}">Hakkımızda</a>
+                <a href="#" th:href="@{/terms}">Kullanım Koşulları</a>
+                <a href="#" th:href="@{/privacy}">Gizlilik Politikası</a>
+                <a href="#" th:href="@{/contact}">İletişim</a>
+                <a href="#" th:href="@{/faq}">SSS</a>
+            </div>
+            <p class="footer-copyright">© 2024 KitapDünyası. Tüm hakları saklıdır.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Kullanıcı menüsü toggle
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (userMenuBtn && userDropdown) {
+        userMenuBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userDropdown.classList.toggle('active');
+        });
+        
+        // Dışarı tıklandığında menüyü kapat
+        document.addEventListener('click', function(e) {
+            if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.classList.remove('active');
+            }
+        });
+    }
+    
+    // Arama fonksiyonu
+    document.getElementById('searchInput')?.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const bookCards = document.querySelectorAll('.book-card');
+        
+        bookCards.forEach(card => {
+            const title = card.getAttribute('data-title')?.toLowerCase() || '';
+            const author = card.getAttribute('data-author')?.toLowerCase() || '';
+            
+            if (title.includes(searchTerm) || author.includes(searchTerm)) {
+                card.style.display = 'block';
+                card.style.animation = 'fadeIn 0.3s ease-out';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Sepete ekleme animasyonu
+    document.querySelectorAll('.btn-add-cart').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const originalText = this.innerHTML;
+            this.innerHTML = '✓ Ekleniyor...';
+            this.style.background = '#10b981';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.background = '';
+            }, 1500);
+        });
+    });
+
+    // Newsletter form submit
+    function handleNewsletterSubmit(event) {
+        event.preventDefault();
+        const input = event.target.querySelector('input');
+        alert('Tebrikler! Bültene abone oldunuz: ' + input.value);
+        input.value = '';
+        return false;
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.modern-navbar');
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+</body>
+</html>

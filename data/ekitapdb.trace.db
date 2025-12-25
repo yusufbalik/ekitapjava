@@ -1,0 +1,30 @@
+2025-11-21 09:47:31.870828+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExIVFhUXGBga... (12859)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:47:40.474249+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExIVFhUXGBga... (12859)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:47:56.972902+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExIVFhUXGBga... (12859)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:48:14.560748+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExIVFhUXGBga... (12859)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:49:18.149978+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.kitapyurdu.com%2Fkitap%2F... (305)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:49:26.636781+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.kitapyurdu.com%2Fkitap%2F... (305)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:49:44.760652+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.kitapyurdu.com%2Fkitap%2F... (305)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 09:50:33.578628+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.kitapyurdu.com%2Fkitap%2F... (305)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 10:04:40.786910+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSDxUSEhEWFRUVGRUY... (10779)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]
+2025-11-21 10:04:50.996811+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "COVER_IMAGE_URL CHARACTER VARYING(255)": "'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExIWFhUXGRgX... (13047)"; SQL statement:
+insert into book (author,category_id,cover_image_url,description,price,stock,title,id) values (?,?,?,?,?,?,?,default) [22001-224]

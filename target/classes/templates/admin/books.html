@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitap Yönetimi</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+		  <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+</head>
+<body>
+
+	<nav class="modern-navbar">
+	    <div class="container">
+	        <div class="navbar-content">
+
+	            <!-- Logo -->
+	            <a class="brand-logo" th:href="@{/books}">
+	                <span class="logo-icon">📚</span>
+	                <span class="logo-text">KitapDünyası</span>
+	            </a>
+
+	            <!-- Menü -->
+	            <div class="navbar-menu">
+	                
+	                <!-- Sol Menü -->
+	                <ul class="nav-links">
+	                    <li><a class="nav-link-item" th:href="@{/books}">Kitaplar</a></li>
+
+	                    <li sec:authorize="isAuthenticated()">
+	                        <a class="nav-link-item" th:href="@{/orders/my}">Siparişlerim</a>
+	                    </li>
+
+	                    <li sec:authorize="hasRole('ADMIN')">
+	                        <a class="nav-link-item" th:href="@{/admin/books}">Admin Paneli</a>
+	                    </li>
+	                </ul>
+
+	                <!-- Sağ Menü -->
+	                <div class="nav-actions">
+
+	                    <!-- Arama Kutusu (sadece kitap listesinde gözüksün) -->
+	                    <div class="search-box" th:if="${books != null}">
+	                        <input type="text" id="searchInput" placeholder="Kitap ara...">
+	                        <span class="search-icon">🔍</span>
+	                    </div>
+
+	                    <!-- Kullanıcı Login Olduysa -->
+	                    <div sec:authorize="isAuthenticated()" class="user-menu-wrapper">
+
+	                        <button class="user-menu-trigger" id="userMenuBtn">
+	                            <span class="user-avatar">👤</span>
+	                            <span class="user-name" sec:authentication="name"></span>
+	                            <span class="dropdown-arrow">▼</span>
+	                        </button>
+
+	                        <div class="user-dropdown" id="userDropdown">
+	                            <div class="user-dropdown-header">
+	                                <div class="user-avatar-large">👤</div>
+	                                <div class="user-info">
+	                                    <div class="user-name-large" sec:authentication="name"></div>
+	                                    <div class="user-email" sec:authentication="principal.username"></div>
+	                                </div>
+	                            </div>
+
+	                            <div class="user-dropdown-body">
+	                                <a class="dropdown-item" th:href="@{/orders/my}">
+	                                    <span class="dropdown-icon">📦</span> Siparişlerim
+	                                </a>
+
+	                                <a class="dropdown-item" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/books}">
+	                                    <span class="dropdown-icon">⚙️</span> Admin Paneli
+	                                </a>
+
+	                                <div class="dropdown-divider"></div>
+
+	                                <form th:action="@{/logout}" method="post" class="logout-form">
+	                                    <button type="submit" class="dropdown-item logout-item">
+	                                        <span class="dropdown-icon">🚪</span> Çıkış Yap
+	                                    </button>
+	                                </form>
+	                            </div>
+	                        </div>
+	                    </div>
+
+	                    <!-- Kullanıcı Login Değilse -->
+	                    <div sec:authorize="!isAuthenticated()" class="auth-section">
+	                        <a class="btn-login" th:href="@{/auth/login}">
+	                            <span class="login-icon">🔐</span> Giriş Yap
+	                        </a>
+	                    </div>
+
+	                </div>
+
+	            </div>
+
+	        </div>
+	    </div>
+	</nav>
+
+
+<div class="container">
+    <div class="d-flex justify-content-between mb-3">
+        <h2 class="fw-bold">Kitaplar</h2>
+        <a class="btn btn-primary" th:href="@{/admin/books/new}">+ Yeni Kitap</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>Kapak</th>
+            <th>Ad</th>
+            <th>Yazar</th>
+            <th>Fiyat</th>
+            <th>Kategori</th>
+            <th>İşlem</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${books}">
+            <td>
+                <img th:src="${b.coverImageUrl}" style="width:60px;height:80px;object-fit:cover;">
+            </td>
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.author}"></td>
+            <td th:text="${b.price} + ' TL'"></td>
+            <td th:text="${b.category.name}"></td>
+            <td>
+                <a class="btn btn-sm btn-warning" th:href="@{'/admin/books/edit/' + ${b.id}}">Düzenle</a>
+                <a class="btn btn-sm btn-danger" th:href="@{'/admin/books/delete/' + ${b.id}}">Sil</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
